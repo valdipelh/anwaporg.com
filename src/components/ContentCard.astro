@@ -1,0 +1,90 @@
+---
+import type { ContentItem } from '../utils/data';
+
+interface Props {
+ item: ContentItem;
+}
+
+const { item } = Astro.props;
+const rating = parseFloat(item.kpRating.replace(',', '.')) || 0;
+
+const platforms = [
+ { name: 'SakhTV.Club', emoji: '🎬', href: 'https://sakhtv.club/show/dexter/' },
+ { name: 'Kinopoisk', emoji: '🍊', href: 'https://kinopoisk.ru' },
+ { name: 'Kinopoisk Gold', emoji: '🟡', href: 'https://kinopoisk.gold' },
+ { name: 'Kinopoisk Film', emoji: '🔴', href: 'https://kinopoisk.film' },
+ { name: 'Kinopoisk GG', emoji: '🟢', href: 'https://kinopoisk.gg' },
+ { name: 'Kinopoisk CX', emoji: '🔵', href: 'https://kinopoisk.cx' },
+ { name: 'Kinopoisk VIP', emoji: '🟤', href: 'https://kinopoisk.vip' },
+ { name: 'Kinopoisk CFD', emoji: '⚫', href: 'https://kinopoisk.cfd' },
+];
+---
+
+<article class="group relative flex flex-col overflow-hidden rounded-xl border border-cinema-700 bg-cinema-800 transition-all duration-300 hover:border-cinema-500 hover:shadow-lg hover:shadow-black/40">
+ <div class="relative aspect-[2/3] overflow-hidden">
+ <a
+ href={item.type === 'movie' ? `/movies/${item.slug}` : `/serials/${item.slug}`}
+ class="block h-full w-full"
+ aria-label={`Смотреть ${item.type === 'movie' ? 'фильм' : 'сериал'}: ${item.type === 'movie' ? item.ruTitle : item.name}`}
+ >
+ {item.poster ? (
+ <img
+ src={item.poster}
+ alt={item.type === 'movie' ? item.ruTitle : item.name}
+ loading="lazy"
+ decoding="async"
+ width={396}
+ height={594}
+ class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+ />
+ ) : (
+ <div class="flex h-full w-full items-center justify-center bg-cinema-700 text-6xl">🎬</div>
+ )}
+ </a>
+
+ {rating >= 7 && (
+ <div class="absolute left-2 top-2 rounded-md bg-cinema-950/80 px-2 py-1 text-xs font-bold text-gold backdrop-blur-sm">
+ ★ {rating.toFixed(1)}
+ </div>
+ )}
+
+ {item.year && (
+ <div class="absolute right-2 top-2 rounded-md bg-cinema-950/80 px-2 py-1 text-xs font-medium text-text-secondary backdrop-blur-sm">
+ {item.year}
+ </div>
+ )}
+
+ <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-cinema-950 via-cinema-950/80 to-transparent p-3 pt-8 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+ <div class="flex flex-wrap gap-1.5">
+ {platforms.slice(0, 4).map((p) => (
+ <a
+ href={p.href}
+ target="_blank"
+ rel="noopener noreferrer"
+ class="rounded bg-cinema-700/80 px-2 py-0.5 text-[11px] font-medium text-text-primary backdrop-blur-sm hover:bg-accent transition-colors"
+ title={`Смотреть на ${p.name}`}
+ >
+ {p.emoji} {p.name}
+ </a>
+ ))}
+ </div>
+ </div>
+ </div>
+
+ <div class="flex flex-1 flex-col p-3">
+ <h3 class="mb-1 text-sm font-semibold leading-snug text-text-primary line-clamp-2">
+ <a
+ href={item.type === 'movie' ? `/movies/${item.slug}` : `/serials/${item.slug}`}
+ class="hover:text-accent transition-colors"
+ >
+ {item.type === 'movie' ? item.ruTitle : item.name}
+ </a>
+ </h3>
+ {rating > 0 && (
+ <div class="mb-2 flex items-center gap-2 text-xs text-text-secondary">
+ <span class="font-bold text-gold">★ {rating.toFixed(1)}</span>
+ <span>KP</span>
+ </div>
+ )}
+ </div>
+</article>

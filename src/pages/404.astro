@@ -1,0 +1,25 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+---
+
+<PageLayout title="404 — Страница не найдена | AnwapOrg" description="Страница не найдена на AnwapOrg. Вернитесь на главную и найдите фильмы и сериалы." noindex={true}>
+ <div class="flex flex-1 flex-col items-center justify-center px-4 py-24 text-center">
+ <div class="mb-6 text-8xl font-extrabold text-accent">404</div>
+ <h1 class="mb-4 text-3xl font-bold text-text-primary">Страница не найдена</h1>
+ <p class="mb-8 max-w-md text-text-secondary">
+ Запрашиваемая страница не существует или была перемещена. 
+ Попробуйте найти нужный фильм или сериал в каталоге.
+ </p>
+ <div class="flex flex-wrap justify-center gap-3">
+ <a href="/" class="rounded-lg bg-accent px-6 py-3 text-sm font-bold text-white transition-all hover:bg-accent-hover hover:shadow-lg hover:shadow-accent/30">
+ На главную
+ </a>
+ <a href="/movies" class="rounded-lg border border-cinema-600 bg-cinema-800 px-6 py-3 text-sm font-semibold text-text-primary transition-colors hover:border-cinema-500 hover:bg-cinema-700">
+ Фильмы
+ </a>
+ <a href="/serials" class="rounded-lg border border-cinema-600 bg-cinema-800 px-6 py-3 text-sm font-semibold text-text-primary transition-colors hover:border-cinema-500 hover:bg-cinema-700">
+ Сериалы
+ </a>
+ </div>
+ </div>
+</PageLayout>

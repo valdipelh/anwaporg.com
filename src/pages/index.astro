@@ -1,0 +1,112 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import ContentCard from '../components/ContentCard.astro';
+import SpecialOffer from '../components/SpecialOffer.astro';
+import { getTopContent, loadMovies, loadSerials } from '../utils/data';
+
+const topContent = getTopContent(12);
+const movies = loadMovies().slice(0, 6);
+const serials = loadSerials().slice(0, 6);
+
+const title = 'Анвап — Смотреть фильмы и сериалы бесплатно | AnwapOrg';
+const description = 'Анвап орг — каталог фильмов и сериалов в HD качестве. Скачать фильмы на анвап, смотреть бесплатно без регистрации. Рейтинг Кинопоиск и IMDb. Anwap org film.';
+---
+
+<PageLayout title={title} description={description}>
+ <!-- Hero Section -->
+ <section class="relative overflow-hidden border-b border-cinema-700 bg-gradient-to-b from-cinema-800 to-cinema-950 py-16 sm:py-24">
+   <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-accent/5 via-transparent to-transparent"></div>
+   <div class="relative mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
+     <h1 class="mb-6 text-4xl font-extrabold tracking-tight text-text-primary sm:text-5xl lg:text-6xl">
+       <span class="text-accent">Anwap</span> — Фильмы и Сериалы
+     </h1>
+     <p class="mx-auto mb-8 max-w-2xl text-lg text-text-secondary sm:text-xl">
+       Смотрите лучшие фильмы и сериалы бесплатно в HD качестве. 
+       Каталог с рейтингами Кинопоиск и IMDb, кнопки просмотра на популярных площадках.
+     </p>
+     <div class="flex flex-wrap justify-center gap-3">
+       <a href="/movies" class="rounded-lg bg-accent px-6 py-3 text-sm font-bold text-white transition-all hover:bg-accent-hover hover:shadow-lg hover:shadow-accent/30">
+         🎬 Фильмы
+       </a>
+       <a href="/serials" class="rounded-lg border border-cinema-600 bg-cinema-800 px-6 py-3 text-sm font-semibold text-text-primary transition-colors hover:border-cinema-500 hover:bg-cinema-700">
+         📺 Сериалы
+       </a>
+     </div>
+   </div>
+ </section>
+
+ <main class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+   <!-- Special Offer -->
+   <section class="mb-16">
+     <SpecialOffer />
+   </section>
+
+   <!-- Top Rated -->
+   <section class="mb-16" aria-labelledby="top-title">
+     <div class="mb-6 flex items-center justify-between">
+       <h2 id="top-title" class="text-2xl font-bold text-text-primary">Лучшее по рейтингу</h2>
+       <a href="/movies" class="text-sm font-medium text-accent hover:text-accent-hover transition-colors">
+         Все фильмы →
+       </a>
+     </div>
+     <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+       {topContent.map((item) => (
+         <ContentCard item={item} />
+       ))}
+     </div>
+   </section>
+
+   <!-- Movies Section -->
+   <section class="mb-16" aria-labelledby="movies-title">
+     <div class="mb-6 flex items-center justify-between">
+       <h2 id="movies-title" class="text-2xl font-bold text-text-primary">Новые фильмы</h2>
+       <a href="/movies" class="text-sm font-medium text-accent hover:text-accent-hover transition-colors">
+         Все фильмы →
+       </a>
+     </div>
+     <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+       {movies.map((movie) => (
+         <ContentCard item={movie} />
+       ))}
+     </div>
+   </section>
+
+   <!-- Serials Section -->
+   <section class="mb-16" aria-labelledby="serials-title">
+     <div class="mb-6 flex items-center justify-between">
+       <h2 id="serials-title" class="text-2xl font-bold text-text-primary">Популярные сериалы</h2>
+       <a href="/serials" class="text-sm font-medium text-accent hover:text-accent-hover transition-colors">
+         Все сериалы →
+       </a>
+     </div>
+     <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+       {serials.map((serial) => (
+         <ContentCard item={serial} />
+       ))}
+     </div>
+   </section>
+
+   <!-- SEO Text Block -->
+   <section class="rounded-xl border border-cinema-700 bg-cinema-900 p-6 sm:p-8" aria-labelledby="seo-title">
+     <h2 id="seo-title" class="mb-4 text-xl font-bold text-text-primary">Анвап — бесплатный каталог кино</h2>
+     <div class="space-y-3 text-sm leading-relaxed text-text-secondary">
+       <p>
+         <strong class="text-text-primary">AnwapOrg</strong> — это современный каталог фильмов и сериалов, 
+         где вы можете найти лучшее кино с рейтингами Кинопоиск и IMDb. Мы не храним видеофайлы, 
+         но предоставляем удобные ссылки для просмотра на популярных площадках.
+       </p>
+       <p>
+         Ищете где <strong class="text-text-primary">скачать фильмы на анвап</strong> или 
+         <strong class="text-text-primary"> смотреть бесплатно</strong>? Наш каталог anwap org film 
+         поможет выбрать фильм по жанру, году и рейтингу. Все материалы представлены исключительно 
+         в ознакомительных целях.
+       </p>
+       <p>
+         На каждой странице фильма вы найдёте кнопки для просмотра на разных площадках: 
+         SakhTV.Club, Кинопоиск, HDRezka, Filmix и других. Выбирайте удобный сервис и наслаждайтесь 
+         просмотром в HD качестве без рекламы.
+       </p>
+     </div>
+   </section>
+ </main>
+</PageLayout>

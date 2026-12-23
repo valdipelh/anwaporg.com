@@ -1,0 +1,35 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import ContentCard from '../../components/ContentCard.astro';
+import { loadMovies } from '../../utils/data';
+
+const movies = loadMovies();
+
+const title = 'Фильмы — смотреть бесплатно на Анвап | AnwapOrg';
+const description = 'Каталог фильмов на AnwapOrg. Скачать фильмы на анвап, смотреть бесплатно в HD. Рейтинги Кинопоиск и IMDb, кнопки просмотра на популярных площадках. Anwap org film.';
+---
+
+<PageLayout title={title} description={description}>
+ <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+ <div class="mb-8">
+ <h1 class="mb-3 text-3xl font-bold text-text-primary sm:text-4xl">Фильмы</h1>
+ <p class="text-text-secondary">
+ Каталог фильмов на <strong class="text-text-primary">анвап орг</strong>. 
+ Смотрите лучшие новинки кино бесплатно в HD качестве. 
+ Всего в каталоге: <strong class="text-text-primary">{movies.length}</strong> фильмов.
+ </p>
+ </div>
+
+ <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
+ {movies.map((movie) => (
+ <ContentCard item={movie} />
+ ))}
+ </div>
+
+ {movies.length === 0 && (
+ <div class="py-24 text-center text-text-secondary">
+ <p class="text-xl">Фильмы не найдены</p>
+ </div>
+ )}
+ </div>
+</PageLayout>

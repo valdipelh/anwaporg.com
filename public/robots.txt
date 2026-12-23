@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Sitemap: https://anwaporg.com/sitemap-index.xml
+
+# Crawl-delay for politeness
+Crawl-delay: 1

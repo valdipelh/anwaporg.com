@@ -1,0 +1,23 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+ title: string;
+ description?: string;
+ image?: string;
+ type?: 'website' | 'article' | 'video.movie' | 'video.tv_show';
+ noindex?: boolean;
+}
+
+const { title, description, image, type, noindex } = Astro.props;
+---
+
+<BaseLayout title={title} description={description} image={image} type={type} noindex={noindex}>
+ <Header />
+ <main id="main" class="flex-1">
+ <slot />
+ </main>
+ <Footer />
+</BaseLayout>

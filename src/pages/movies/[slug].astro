@@ -1,0 +1,161 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { loadMovies } from '../../utils/data';
+
+export async function getStaticPaths() {
+  const movies = loadMovies();
+  return movies.map((movie) => ({
+    params: { slug: movie.slug },
+    props: { movie },
+  }));
+}
+
+const { movie } = Astro.props;
+const rating = parseFloat(movie.kpRating.replace(',', '.')) || 0;
+const imdbRating = parseFloat(movie.imdbRating.replace(',', '.')) || 0;
+
+const title = `${movie.ruTitle} (${movie.year}) — смотреть бесплатно на Анвап | AnwapOrg`;
+const description = `${movie.ruTitle} (${movie.originTitle}, ${movie.year}) — смотреть фильм бесплатно в HD на anwap org. Рейтинг Кинопоиск: ${movie.kpRating}, IMDb: ${movie.imdbRating}. ${movie.overview.slice(0, 150)}...`;
+
+const platforms = [
+  { name: 'SakhTV.Club', emoji: '🎬', href: `https://sakhtv.club${movie.url}`, primary: true },
+  { name: 'Kinopoisk', emoji: '🍊', href: `https://kinopoisk.ru/film/${movie.kpId}/`, primary: false },
+  { name: 'Kinopoisk Gold', emoji: '🟡', href: `https://kinopoisk.gold/film/${movie.kpId}/`, primary: false },
+  { name: 'Kinopoisk Film', emoji: '🔴', href: `https://kinopoisk.film/film/${movie.kpId}/`, primary: false },
+  { name: 'Kinopoisk GG', emoji: '🟢', href: `https://kinopoisk.gg/film/${movie.kpId}/`, primary: false },
+  { name: 'Kinopoisk CX', emoji: '🔵', href: `https://kinopoisk.cx/film/${movie.kpId}/`, primary: false },
+  { name: 'Kinopoisk K', emoji: '🟣', href: `https://kinopoiskkK.ru/film/${movie.kpId}/`, primary: false },
+  { name: 'Kinopoisk VIP', emoji: '🟤', href: `https://kinopoisk.vip/film/${movie.kpId}/`, primary: false },
+  { name: 'Kinopoisk CFD', emoji: '⚫', href: `https://kinopoisk.cfd/film/${movie.kpId}/`, primary: false },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Movie',
+  name: movie.ruTitle,
+  alternateName: movie.originTitle,
+  datePublished: movie.year,
+  description: movie.overview,
+  image: movie.poster,
+  aggregateRating: rating > 0 ? {
+    '@type': 'AggregateRating',
+    ratingValue: rating.toFixed(1),
+    bestRating: '10',
+    ratingCount: '1000',
+  } : undefined,
+};
+---
+
+<PageLayout title={title} description={description} image={movie.poster} type="video.movie">
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+  <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+    <!-- Breadcrumb -->
+    <nav class="mb-6 text-sm text-text-secondary" aria-label="Breadcrumb">
+      <ol class="flex items-center gap-2">
+        <li><a href="/" class="hover:text-text-primary transition-colors">Главная</a></li>
+        <li aria-hidden="true">/</li>
+        <li><a href="/movies" class="hover:text-text-primary transition-colors">Фильмы</a></li>
+        <li aria-hidden="true">/</li>
+        <li class="text-text-primary">{movie.ruTitle}</li>
+      </ol>
+    </nav>
+
+    <div class="grid gap-8 lg:grid-cols-[300px_1fr]">
+      <!-- Poster -->
+      <div class="flex flex-col gap-4">
+        <div class="overflow-hidden rounded-xl border border-cinema-700 bg-cinema-800">
+          {movie.poster ? (
+            <img
+              src={movie.poster}
+              alt={`Постер фильма ${movie.ruTitle}`}
+              width={396}
+              height={594}
+              class="w-full object-cover"
+              loading="eager"
+              fetchpriority="high"
+            />
+          ) : (
+            <div class="flex aspect-[2/3] items-center justify-center bg-cinema-700 text-6xl">🎬</div>
+          )}
+        </div>
+
+        <!-- Ratings -->
+        <div class="flex gap-3">
+          {rating > 0 && (
+            <div class="flex-1 rounded-lg border border-cinema-700 bg-cinema-800 p-3 text-center">
+              <div class="text-xs text-text-secondary">Кинопоиск</div>
+              <div class="text-xl font-bold text-gold">★ {rating.toFixed(1)}</div>
+            </div>
+          )}
+          {imdbRating > 0 && (
+            <div class="flex-1 rounded-lg border border-cinema-700 bg-cinema-800 p-3 text-center">
+              <div class="text-xs text-text-secondary">IMDb</div>
+              <div class="text-xl font-bold text-yellow-400">★ {imdbRating.toFixed(1)}</div>
+            </div>
+          )}
+        </div>
+      </div>
+
+      <!-- Content -->
+      <div class="flex flex-col gap-6">
+        <div>
+          <h1 class="mb-2 text-3xl font-bold text-text-primary sm:text-4xl">{movie.ruTitle}</h1>
+          <p class="mb-4 text-lg text-text-secondary">{movie.originTitle} ({movie.year})</p>
+
+          <div class="mb-6 flex flex-wrap gap-2 text-sm text-text-secondary">
+            {movie.year && <span class="rounded bg-cinema-700 px-2 py-1">{movie.year}</span>}
+            <span class="rounded bg-cinema-700 px-2 py-1">Фильм</span>
+            {movie.kpId && <span class="rounded bg-cinema-700 px-2 py-1">KP: {movie.kpId}</span>}
+          </div>
+        </div>
+
+        <!-- Watch Platforms -->
+        <section aria-labelledby="watch-title">
+          <h2 id="watch-title" class="mb-4 text-xl font-bold text-text-primary">Смотреть на площадках</h2>
+          <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {platforms.map((p) => (
+              <a
+                href={p.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                class:list={[
+                  'flex items-center gap-3 rounded-lg border px-4 py-3 text-sm font-medium transition-all',
+                  p.primary
+                    ? 'border-accent bg-accent/10 text-accent hover:bg-accent hover:text-white'
+                    : 'border-cinema-600 bg-cinema-800 text-text-primary hover:border-cinema-500 hover:bg-cinema-700',
+                ]}
+              >
+                <span class="text-lg">{p.emoji}</span>
+                <span>{p.name}</span>
+                {p.primary && <span class="ml-auto text-xs font-bold uppercase">Рекомендуем</span>}
+              </a>
+            ))}
+          </div>
+        </section>
+
+        <!-- Description -->
+        <section aria-labelledby="desc-title">
+          <h2 id="desc-title" class="mb-3 text-xl font-bold text-text-primary">О фильме</h2>
+          <p class="leading-relaxed text-text-secondary">{movie.overview}</p>
+        </section>
+
+        {/* Special Offer Inline */}
+        <section class="rounded-xl border border-accent/30 bg-gradient-to-r from-accent/10 to-transparent p-6">
+          <h3 class="mb-2 text-lg font-bold text-text-primary">🔥 3 дня бесплатно на SakhTV.Club</h3>
+          <p class="mb-4 text-sm text-text-secondary">
+            Смотрите этот и другие фильмы без рекламы в HD качестве. Без банковской карты.
+          </p>
+          <a
+            href="https://sakhtv.club"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-2.5 text-sm font-bold text-white transition-all hover:bg-accent-hover"
+          >
+            🎬 Получить доступ
+          </a>
+        </section>
+      </div>
+    </div>
+  </div>
+</PageLayout>
